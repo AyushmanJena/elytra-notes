@@ -6,6 +6,7 @@ import { ImageCardComponent } from './image-card/image-card.component';
 import { NgForOf, NgIf } from '@angular/common';
 import { SourceChangeService } from '../services/source-change.service';
 import { PrintService } from '../services/print.service';
+import { FileTreeService } from '../services/file-tree.service';
 
 @Component({
   selector: 'app-reader',
@@ -27,6 +28,7 @@ export class ReaderComponent implements OnInit {
     private contentService: ContentService,
     private route: ActivatedRoute,
     private sourceChangeService: SourceChangeService,
+    private fileTreeService: FileTreeService,
     private printService: PrintService,
   ) { }
 
@@ -101,9 +103,10 @@ export class ReaderComponent implements OnInit {
 
     const userName = this.sourceChangeService.userName;
     const repoName = this.sourceChangeService.repoName;
+    const branch = encodeURIComponent(this.fileTreeService.repoBranch);
 
     const githubBase =
-      `https://raw.githubusercontent.com/${userName}/${repoName}/main/`;                  // testing with hardcoded url
+      `https://raw.githubusercontent.com/${userName}/${repoName}/${branch}/`;
 
     // file is image
     if (this.isImageFile(filePath)) {

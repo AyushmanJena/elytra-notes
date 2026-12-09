@@ -18,7 +18,7 @@ export class ContentService {
     const repoPath = this.fileTreeService.repoPath;
     const repoBranch = this.fileTreeService.repoBranch;
 
-    const apiUrl = `https://raw.githubusercontent.com/${repoUser}/${repoPath}/${repoBranch}/`;
+    const apiUrl = `https://raw.githubusercontent.com/${repoUser}/${repoPath}/${encodeURIComponent(repoBranch)}/`;
 
     return this.http.get(apiUrl + filePath, {
       responseType: 'text'

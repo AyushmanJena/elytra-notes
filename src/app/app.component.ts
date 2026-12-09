@@ -12,6 +12,11 @@ import {SidebarService} from './services/sidebar.service';
 import {SourceChangeService} from './services/source-change.service';
 import {FormsModule} from '@angular/forms';
 
+interface RecentRepository {
+  url: string;
+  name: string;
+}
+
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, SidebarComponent, NgIf, FormsModule],
@@ -23,6 +28,9 @@ export class AppComponent {
 
   repoUrl : string = "";
   repoName: string = "";
+  recentRepositories: RecentRepository[] = [];
+
+  private readonly recentRepositoriesStorageKey = 'elytra-notes.recentRepositories';
 
   constructor(public themeService: ThemeService,
     private fileTreeService: FileTreeService,
@@ -32,17 +40,11 @@ export class AppComponent {
 
   sidebarOpen: boolean = true;
 
-  sourceChangeModalVisible: boolean = true;
+  sourceChangeModalVisible: boolean = false;
 
   ngOnInit(){
     this.themeService.initTheme();
-
-    this.sourceChangeService.repoName = "ObsidianBackup";
-    this.sourceChangeService.userName = "AyushmanJena"
-
-    this.fileTreeService.changeRepo(this.sourceChangeService.userName, this.sourceChangeService.repoName, "main");
-    this.repoName = "Vulcan's Notes";
-    this.fetchList();
+    this.loadRecentRepositories();
 
     this.sidebarService.sidebarState$
       .subscribe(state => {
@@ -53,10 +55,17 @@ export class AppComponent {
       .subscribe(state => {
         this.sourceChangeModalVisible = state;
       });
+
+    if (this.recentRepositories.length > 0) {
+      this.repoUrl = this.recentRepositories[0].url;
+      this.changeSource();
+    } else {
+      this.sourceChangeService.showModal();
+    }
   }
 
 
-  treeData!: FileNode[]; // final variable which stores the resultant file structure
+  treeData: FileNode[] = []; // final variable which stores the resultant file structure
 
   fileListResponse!: FileListResponse;
   error: string = "";
@@ -87,20 +96,97 @@ export class AppComponent {
   }
 
   changeSource(){
-    // extract username, repo from the url (for now branch remains main only)
-    const url = new URL(this.repoUrl);
+    const repository = this.getRepositoryDetails(this.repoUrl);
 
-    // Remove empty parts caused by leading/trailing slashes
-    const parts = url.pathname.split('/').filter(Boolean);
+    if (!repository) {
+      return;
+    }
 
-    const username = parts[0];
-    const repoName = parts[1];
+    const {url, username, repoName, branch} = repository;
+    this.repoUrl = url;
     this.sourceChangeService.userName = username;
     this.sourceChangeService.repoName = repoName;
     this.repoName = repoName;
 
-    this.fileTreeService.changeRepo(username, repoName, "main");
+    this.fileTreeService.changeRepo(username, repoName, branch);
+    this.saveRecentRepository({url, name: repoName});
     this.fetchList();
     this.hideSourceChangeModal();
+  }
+
+  selectRecentRepository(repository: RecentRepository) {
+    this.repoUrl = repository.url;
+    this.changeSource();
+  }
+
+  private loadRecentRepositories() {
+    try {
+      const storedRepositories = localStorage.getItem(this.recentRepositoriesStorageKey);
+
+      if (!storedRepositories) {
+        return;
+      }
+
+      const parsedRepositories: unknown = JSON.parse(storedRepositories);
+
+      if (!Array.isArray(parsedRepositories)) {
+        return;
+      }
+
+      this.recentRepositories = parsedRepositories
+        .filter((repository): repository is string => typeof repository === 'string')
+        .slice(0, 3)
+        .map(url => this.getRepositoryDetails(url))
+        .filter((repository): repository is {url: string; username: string; repoName: string; branch: string} => repository !== null)
+        .map(({url, repoName}) => ({url, name: repoName}));
+    } catch {
+      // Ignore malformed or unavailable local storage and keep the dialog usable.
+      this.recentRepositories = [];
+    }
+  }
+
+  private saveRecentRepository(repository: RecentRepository) {
+    this.recentRepositories = [
+      repository,
+      ...this.recentRepositories.filter(item => item.url !== repository.url)
+    ].slice(0, 3);
+
+    try {
+      localStorage.setItem(
+        this.recentRepositoriesStorageKey,
+        JSON.stringify(this.recentRepositories.map(item => item.url))
+      );
+    } catch {
+      // The repository still remains available for this session if storage is unavailable.
+    }
+  }
+
+  private getRepositoryDetails(repositoryUrl: string): {
+    url: string;
+    username: string;
+    repoName: string;
+    branch: string;
+  } | null {
+    try {
+      const url = new URL(repositoryUrl.trim());
+      const parts = url.pathname.split('/').filter(Boolean);
+
+      if (parts.length < 2) {
+        return null;
+      }
+
+      const branch = parts[2] === 'tree' && parts.length > 3
+        ? parts.slice(3).join('/')
+        : 'main';
+
+      return {
+        url: url.toString(),
+        username: parts[0],
+        repoName: parts[1],
+        branch
+      };
+    } catch {
+      return null;
+    }
   }
 }

@@ -16,7 +16,7 @@ import { CommonModule } from '@angular/common';
 })
 export class SidebarComponent implements OnInit {
 
-  @Input() repoName!: string;
+  @Input() repoName: string = "Enter Source Repo";
   @Input() treeData!: FileNode[];
 
   searchQuery: string = '';

@@ -25,7 +25,8 @@ export class FileTreeService {
     this.repoUser = repoUser;
     this.repoPath = repoPath;
     this.repoBranch = repoBranch;
-    this.repoUrl = `https://api.github.com/repos/${this.repoUser}/${this.repoPath}/git/trees/${this.repoBranch}?recursive=1`;
+    const encodedBranch = encodeURIComponent(this.repoBranch);
+    this.repoUrl = `https://api.github.com/repos/${this.repoUser}/${this.repoPath}/git/trees/${encodedBranch}?recursive=1`;
   }
 
   convertToFileTree(response: FileListResponse): FileNode[] {
