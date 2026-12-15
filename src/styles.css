@@ -1,5 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import 'tailwindcss';
 
 /* =====================================================
@@ -10,6 +11,10 @@
   --transition-speed: 0.25s ease;
   --radius: 0px;
   --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --reader-text-scale: 1;
+  --reader-body-font: var(--font-main);
+  --reader-heading-font: var(--font-main);
+  --reader-code-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* =====================================================
@@ -45,6 +50,22 @@
 }
 
 /* =====================================================
+   BEIGE THEME
+   ===================================================== */
+
+.theme-beige {
+  --bg: #f5efe3;
+  --sidebar: #fffaf1;
+  --content: #f5efe3;
+  --panel: #fffaf1;
+  --text: #3e342c;
+  --muted: #76695e;
+  --accent: #a15f36;
+  --accent-soft: rgba(161, 95, 54, 0.14);
+  --border: #e5d8c7;
+}
+
+/* =====================================================
    GLOBAL
    ===================================================== */
 
@@ -77,6 +98,8 @@ body {
 .elytra-markdown {
   background: var(--bg);
   color: var(--text);
+  font-family: var(--reader-body-font);
+  font-size: calc(1rem * var(--reader-text-scale));
   border-radius: var(--radius);
   max-width: 850px;
   margin: auto;
@@ -94,6 +117,7 @@ body {
 .elytra-markdown h5,
 .elytra-markdown h6 {
   color: var(--text);
+  font-family: var(--reader-heading-font);
   font-weight: 600;
   margin-top: 1em;
   margin-bottom: 0.6em;
@@ -101,17 +125,17 @@ body {
 }
 
 .elytra-markdown h1 {
-  font-size: 2.3rem;
+  font-size: calc(2.3rem * var(--reader-text-scale));
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.4em;
 }
 
 .elytra-markdown h2 {
-  font-size: 1.8rem;
+  font-size: calc(1.8rem * var(--reader-text-scale));
 }
 
 .elytra-markdown h3 {
-  font-size: 1.4rem;
+  font-size: calc(1.4rem * var(--reader-text-scale));
 }
 
 /* =====================================================
@@ -181,6 +205,7 @@ body {
 .elytra-markdown code {
   background: var(--panel-2);
   color: var(--code-text);
+  font-family: var(--reader-code-font);
   padding: 4px 8px;
   /*border-radius: 8px;*/
   font-size: 0.9em;
@@ -204,6 +229,7 @@ body {
   background: none;
   padding: 0;
   color: var(--text);
+  font-family: var(--reader-code-font);
 }
 
 /* =====================================================

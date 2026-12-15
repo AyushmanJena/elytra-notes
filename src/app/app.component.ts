@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import {SidebarComponent} from './sidebar/sidebar.component';
 import {FileTreeComponent} from './sidebar/file-tree/file-tree.component';
 import {ReaderComponent} from './reader/reader.component';
-import {ThemeService} from './services/theme.service';
+import {ReaderFontStyle, ReaderTextSize, ThemeService} from './services/theme.service';
 import {FileTreeService} from './services/file-tree.service';
 import {ContentService} from './services/content.service';
 import {NgIf} from '@angular/common';
@@ -41,6 +41,19 @@ export class AppComponent {
   sidebarOpen: boolean = true;
 
   sourceChangeModalVisible: boolean = false;
+  themeModalVisible: boolean = false;
+
+  readonly themes = [
+    { id: 'light' as const, name: 'Light'},
+    { id: 'dark' as const, name: 'Dark'},
+    { id: 'beige' as const, name: 'Beige'}
+  ];
+
+  readonly fontStyles = [
+    { id: 'sans' as const, name: 'Sans'},
+    { id: 'serif' as const, name: 'Serif' },
+    { id: 'mono' as const, name: 'Mono'}
+  ];
 
   ngOnInit(){
     this.themeService.initTheme();
@@ -93,6 +106,29 @@ export class AppComponent {
 
   hideSourceChangeModal(){
     this.sourceChangeService.hideModal();
+  }
+
+  showThemeModal() {
+    this.themeModalVisible = true;
+  }
+
+  hideThemeModal() {
+    this.themeModalVisible = false;
+  }
+
+  selectTheme(theme: 'dark' | 'light' | 'beige') {
+    this.themeService.setTheme(theme);
+    this.hideThemeModal();
+  }
+
+  setReaderTextSize(size: number) {
+    if (size >= 1 && size <= 5) {
+      this.themeService.setReaderTextSize(size as ReaderTextSize);
+    }
+  }
+
+  selectReaderFontStyle(style: ReaderFontStyle) {
+    this.themeService.setReaderFontStyle(style);
   }
 
   changeSource(){

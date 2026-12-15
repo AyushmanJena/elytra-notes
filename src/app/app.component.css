@@ -18,6 +18,168 @@
   box-sizing: border-box;
 }
 
+.dialog-heading {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.dialog-section-heading {
+  width: 100%;
+  margin: 0 0 0.7rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-option:hover,
+.theme-option-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.theme-option-name {
+  font-weight: 600;
+}
+
+.theme-option-description {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.reader-text-size-section {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.reader-text-size-heading,
+.reader-text-size-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reader-text-size-heading {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.reader-text-size-heading span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.reader-text-size-slider {
+  width: 100%;
+  margin: 0.9rem 0 0.25rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.reader-text-size-labels {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.reader-text-size-labels span:nth-child(1) {
+  font-size: 0.7rem;
+}
+
+.reader-text-size-labels span:nth-child(2) {
+  font-size: 0.8rem;
+}
+
+.reader-text-size-labels span:nth-child(3) {
+  font-size: 0.9rem;
+}
+
+.reader-text-size-labels span:nth-child(4) {
+  font-size: 1rem;
+}
+
+.reader-text-size-labels span:nth-child(5) {
+  font-size: 1.1rem;
+}
+
+.reader-font-section {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.font-style-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.font-style-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.65rem 0.4rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.font-style-option:hover,
+.font-style-option-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.font-style-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.font-style-description {
+  color: var(--muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.font-style-option[data-font-style="serif"] .font-style-name {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-style-option[data-font-style="mono"] .font-style-name {
+  font-family: "Space Mono", monospace;
+}
+
 .repo-url-input {
   width: 100%;
   box-sizing: border-box;
@@ -57,15 +219,6 @@
   width: 100%;
   border-top: 1px solid var(--border);
   padding-top: 1rem;
-}
-
-.recent-repositories h2 {
-  margin: 0 0 0.6rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .recent-repository-list {

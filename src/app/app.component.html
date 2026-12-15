@@ -5,7 +5,9 @@
     <div
       class="w-8 h-8 cursor-pointer"
       (click)="toggleSideBar()">
-      <img src="elytra-logo.png" alt="logo"/>
+      <img
+        [src]="themeService.currentTheme === 'beige' ? 'elytra-logo beige.png' : 'elytra-logo.png'"
+        alt="logo"/>
     </div>
   </div>
 
@@ -32,20 +34,26 @@
         ELYTRA
       </h1>
 
-      <div
-        class="w-7 h-7 rounded-full cursor-pointer"
-        (click)="themeService.toggleTheme()">
+      <button
+        type="button"
+        class="w-7 h-7 rounded-full cursor-pointer border-0 bg-transparent p-0"
+        aria-label="Choose theme"
+        title="Choose theme"
+        (click)="showThemeModal()">
         <svg width="28px" height="28px" viewBox="0 0 24 24" version="1.1">
-          <title>Toggle Theme</title>
+          <title>Appearance</title>
           <desc>Created with Sketch.</desc>
           <g id="🔍-Product-Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-            <g id="ic_fluent_dark_theme_24_regular" fill="#3b82f6" fill-rule="nonzero">
+            <g
+              id="ic_fluent_dark_theme_24_regular"
+              [attr.fill]="themeService.currentTheme === 'beige' ? '#a15f36' : '#3b82f6'"
+              fill-rule="nonzero">
               <path d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20.5 L12,3.5 C16.6944204,3.5 20.5,7.30557963 20.5,12 C20.5,16.6944204 16.6944204,20.5 12,20.5 Z" id="🎨-Color">
               </path>
             </g>
           </g>
         </svg>
-      </div>
+      </button>
     </div>
 
     <!-- Scrollable Sidebar -->
@@ -69,13 +77,13 @@
 
 <div class="dialog-overlay " *ngIf="sourceChangeModalVisible" (click)="hideSourceChangeModal()">
   <div class="dialog w-[90%] md:w-[500px] flex flex-col gap-4" (click)="$event.stopPropagation()">
-    <h1>Change Source</h1>
+    <h1 class="dialog-heading">Change Source</h1>
     <input class="repo-url-input" type="text" id="repoUrl" [(ngModel)]="repoUrl" (keyup.enter)="changeSource()" placeholder="Repository URL">
     <button class="repo-url-button" (click)="changeSource()">SAVE</button>
 
     @if (recentRepositories.length > 0) {
       <div class="recent-repositories">
-        <h2>Recent repositories</h2>
+        <h2 class="dialog-section-heading">Recent repositories</h2>
         <div class="recent-repository-list">
           @for (repository of recentRepositories; track repository.url) {
             <button
@@ -89,5 +97,64 @@
         </div>
       </div>
     }
+  </div>
+</div>
+
+<div class="dialog-overlay" *ngIf="themeModalVisible" (click)="hideThemeModal()">
+  <div class="dialog theme-dialog w-[90%] md:w-[500px] flex flex-col gap-4" (click)="$event.stopPropagation()">
+    <h1 class="dialog-heading">Appearance</h1>
+    <h2 class="dialog-section-heading">Background Theme</h2>
+    <div class="theme-options" role="radiogroup" aria-label="Themes">
+      @for (theme of themes; track theme.id) {
+        <button
+          type="button"
+          class="theme-option"
+          [class.theme-option-active]="themeService.currentTheme === theme.id"
+          [attr.aria-checked]="themeService.currentTheme === theme.id"
+          role="radio"
+          (click)="selectTheme(theme.id)">
+          <span class="theme-option-name">{{ theme.name }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="reader-text-size-section">
+      <h2 class="dialog-section-heading">Reader text size</h2>
+      <input
+        id="reader-text-size"
+        class="reader-text-size-slider"
+        type="range"
+        min="1"
+        max="5"
+        step="1"
+        [ngModel]="themeService.readerTextSize"
+        (ngModelChange)="setReaderTextSize($event)"
+        aria-label="Reader text size">
+      <div class="reader-text-size-labels" aria-hidden="true">
+        <span>A</span>
+        <span>A</span>
+        <span>A</span>
+        <span>A</span>
+        <span>A</span>
+      </div>
+    </div>
+
+    <div class="reader-font-section">
+      <h2 class="dialog-section-heading">Reader font</h2>
+      <div class="font-style-options" role="radiogroup" aria-label="Reader font style">
+        @for (fontStyle of fontStyles; track fontStyle.id) {
+          <button
+            type="button"
+            class="font-style-option"
+            [attr.data-font-style]="fontStyle.id"
+            [class.font-style-option-active]="themeService.readerFontStyle === fontStyle.id"
+            [attr.aria-checked]="themeService.readerFontStyle === fontStyle.id"
+            role="radio"
+            (click)="selectReaderFontStyle(fontStyle.id)">
+            <span class="font-style-name">{{ fontStyle.name }}</span>
+          </button>
+        }
+      </div>
+    </div>
   </div>
 </div>
