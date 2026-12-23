@@ -1,3 +1,5 @@
 .reader-heading {
   font-family: var(--reader-heading-font);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
